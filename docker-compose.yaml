@@ -1,5 +1,5 @@
 services:
-  app:
+  media-rss:
     build:
       context: .
       dockerfile: Dockerfile
@@ -15,3 +15,10 @@ services:
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
     restart: unless-stopped
     init: true
+    networks:
+      - imf
+
+networks:
+  imf:
+    name: "imf"
+    external: true
